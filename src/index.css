@@ -988,10 +988,48 @@ body {
   color: var(--ink);
 }
 
-.essay-body ul {
+.essay-body ul,
+.essay-body ol {
   margin: 0 0 1.2em;
   padding: 0 0 0 1.25em;
+}
+
+.essay-body ul {
   list-style: disc;
+}
+
+.essay-body ol {
+  list-style: decimal;
+}
+
+.essay-table-wrap {
+  margin: 0 0 1.4em;
+  overflow-x: auto;
+}
+
+.essay-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.essay-body th,
+.essay-body td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.essay-body th {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .essay-body li {
