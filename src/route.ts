@@ -7,6 +7,7 @@ const HOME_ANCHORS = new Set([
   'shelf',
   'planning-commission',
   'conference',
+  'following',
   'follow',
   'connect',
 ])

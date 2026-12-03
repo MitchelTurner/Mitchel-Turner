@@ -46,7 +46,7 @@ npm run dev
 
 ## Editing content
 
-Seasonal status and the Southeast Conference notes live in `src/data/site.ts`.
+Seasonal status and the meetings being followed live in `src/data/site.ts`.
 
 Reading notes — mostly books, and the ideas they leave behind — are one markdown file each:
 
@@ -80,7 +80,7 @@ Portrait and static assets go in `public/` (e.g. `mitchel-turner.jpg`).
 src/
   App.tsx                 # Page shell and routes
   components/             # Home, reading shelf, essay, connect
-  data/site.ts            # Status and Southeast Conference notes
+  data/site.ts            # Status and the meetings being followed
   reading/                # One markdown file per note
 public/                   # Static assets copied into the build
 scripts/pack-siteground.sh

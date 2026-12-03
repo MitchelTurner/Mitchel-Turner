@@ -1,15 +1,18 @@
-import { conferenceEvents } from '../data/site'
+import { coverage } from '../data/site'
 
 export default function Conference() {
   return (
-    <section className="block" id="conference">
-      <h2 className="label">Southeast Conference</h2>
+    <section className="block" id="following">
+      <h2 className="label">Following</h2>
       <p className="note">
-        The 68th annual meeting, in Ketchikan. These are the sessions I’m following through the
-        fall and winter.
+        The meetings I’m on through the winter. The record of what was said is at{' '}
+        <a href="https://ktn.news" target="_blank" rel="noopener">
+          ktn.news
+        </a>
+        .
       </p>
       <ol className="events">
-        {conferenceEvents.map((event) => (
+        {coverage.map((event) => (
           <li key={event.id} className="event">
             <p className="when">{event.when}</p>
             <h3>{event.title}</h3>
