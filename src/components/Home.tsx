@@ -1,6 +1,5 @@
 import Conference from './Conference'
 import { FacebookIcon, InstagramIcon } from './Icons'
-import { ShelfTease } from './Shelf'
 import { FACEBOOK_URL, INSTAGRAM_URL, status } from '../data/site'
 
 export default function Home() {
@@ -74,8 +73,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-
-      <ShelfTease />
 
       <section className="block" id="planning-commission">
         <h2 className="label">Planning Commission</h2>

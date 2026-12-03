@@ -678,38 +678,6 @@ body {
   color: var(--ink);
 }
 
-.shelf-tease h3 {
-  margin: 14px 0 12px;
-  max-width: 22em;
-  font-family: var(--serif);
-  font-size: clamp(28px, 4vw, 40px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-.shelf-tease h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.shelf-tease h3 a:hover {
-  color: var(--tide);
-}
-
-.tease-summary {
-  max-width: 38rem;
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: clamp(18px, 2vw, 20px);
-  line-height: 1.55;
-}
-
-.shelf-tease .book-line {
-  margin: 12px 0 0;
-}
-
 .shelf {
   padding: clamp(48px, 9vw, 88px) 0 clamp(12px, 3vw, 24px);
 }
@@ -831,8 +799,7 @@ body {
 }
 
 .feature .when,
-.note-row .when,
-.shelf-tease .when {
+.note-row .when {
   margin: 0;
   color: var(--tide);
   font-size: 11.5px;

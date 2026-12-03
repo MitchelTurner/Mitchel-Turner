@@ -26,36 +26,6 @@ function topicHref(topic: string | null): string {
   return `#reading?topic=${encodeURIComponent(topic)}`
 }
 
-export function ShelfTease() {
-  const latest = pieces[0]
-
-  return (
-    <section className="block shelf-tease" id="shelf">
-      <h2 className="label">Reading</h2>
-      {latest ? (
-        <>
-          <p className="when">{metaLine(latest)}</p>
-          <h3>
-            <a href={noteHref(latest.slug)}>{latest.title}</a>
-          </h3>
-          {latest.summary && <p className="tease-summary">{latest.summary}</p>}
-          <BookLine piece={latest} />
-          <a className="more-link" href="#reading">
-            All notes
-          </a>
-        </>
-      ) : (
-        <>
-          <p className="tease-summary">Notes on books, and the ideas they leave behind.</p>
-          <a className="more-link" href="#reading">
-            Open the shelf
-          </a>
-        </>
-      )}
-    </section>
-  )
-}
-
 export default function Shelf({ topic }: { topic: string | null }) {
   const topics = pieceTopics()
   const filtered = topic ? pieces.filter((piece) => pieceHasTopic(piece, topic)) : pieces
