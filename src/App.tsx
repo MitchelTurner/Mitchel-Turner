@@ -6,6 +6,7 @@ import { FacebookIcon, InstagramIcon } from './components/Icons'
 import NotFound from './components/NotFound'
 import Shelf from './components/Shelf'
 import { FACEBOOK_URL, INSTAGRAM_URL } from './data/site'
+import { trackPageView } from './analytics'
 import { getPiece } from './reading/load'
 import { routePath, useRoute, type Route } from './route'
 
@@ -32,20 +33,17 @@ export default function App() {
 
   useEffect(() => {
     const base = 'Mitchel Turner'
-    if (route.name === 'home') {
-      document.title = HOME_TITLE
-      return
-    }
+    let title = HOME_TITLE
     if (route.name === 'reading') {
-      document.title = route.topic ? `${route.topic} — Reading — ${base}` : `Reading — ${base}`
-      return
-    }
-    if (route.name === 'piece') {
+      title = route.topic ? `${route.topic} — Reading — ${base}` : `Reading — ${base}`
+    } else if (route.name === 'piece') {
       const piece = getPiece(route.slug)
-      document.title = piece ? `${piece.title} — ${base}` : `Not found — ${base}`
-      return
+      title = piece ? `${piece.title} — ${base}` : `Not found — ${base}`
+    } else if (route.name === 'not-found') {
+      title = `Not found — ${base}`
     }
-    document.title = `Not found — ${base}`
+    document.title = title
+    trackPageView()
   }, [route])
 
   useEffect(() => {
