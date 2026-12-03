@@ -16,6 +16,7 @@ Personal journalism site for [Mitchel Turner](https://mitchelturner.com/) — lo
 - **Latest Coverage** — Filterable story cards (politics, community, investigation, maritime)
 - **Public Meetings Board** — Expandable agendas for borough, school board, city council, and planning commission
 - **Investigation Files** — Folder-style dossier browser with document listings
+- **Reading** — Notes on books, and the ideas they leave behind
 - **Ambient rain** — Canvas atmosphere in the background
 
 ## Tech stack
@@ -45,11 +46,31 @@ npm run dev
 
 ## Editing content
 
-Story cards, public meetings, and investigation files live in:
+Seasonal status and the Southeast Conference notes live in `src/data/site.ts`.
+
+Reading notes — mostly books, and the ideas they leave behind — are one markdown file each:
 
 ```
-src/data/content.ts
+src/reading/your-note.md
 ```
+
+Copy `src/reading/template.md`, rename the copy, and delete the `draft: true` line when the note should go on the site. `template.md` itself never publishes.
+
+```yaml
+---
+title: Title of the note
+summary: One or two sentences on the idea, not the plot.
+book: Book Title
+author: Author Name
+topics: ideas, place
+date: 2026-12-02
+draft: true
+---
+```
+
+`book` and `author` are optional. Leave them out when a note isn’t about one book. `topics` is a comma-separated list, and the newest note leads the shelf.
+
+In the body, a blank line starts a new paragraph. `##` is a heading, `>` is a pull quote, `-` is a list, and `*italic*` / `**bold**` work inside a paragraph.
 
 Portrait and static assets go in `public/` (e.g. `mitchel-turner.jpg`).
 
@@ -57,9 +78,10 @@ Portrait and static assets go in `public/` (e.g. `mitchel-turner.jpg`).
 
 ```
 src/
-  App.tsx                 # Page sections
-  components/             # UI sections (hero ticker, meetings, files, etc.)
-  data/content.ts         # Stories, meetings, investigation folders
+  App.tsx                 # Page shell and routes
+  components/             # Home, reading shelf, essay, connect
+  data/site.ts            # Status and Southeast Conference notes
+  reading/                # One markdown file per note
 public/                   # Static assets copied into the build
 scripts/pack-siteground.sh
 .github/workflows/        # CI + SiteGround deploy
