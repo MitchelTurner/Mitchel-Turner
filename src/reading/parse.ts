@@ -10,6 +10,8 @@ export type Block =
   | { type: 'h3'; children: Inline[] }
   | { type: 'quote'; children: Inline[] }
   | { type: 'ul'; items: Inline[][] }
+  | { type: 'ol'; items: Inline[][] }
+  | { type: 'table'; headers: Inline[][]; rows: Inline[][][] }
   | { type: 'hr' }
 
 export type Piece = {
@@ -151,6 +153,29 @@ export function parseInlines(input: string): Inline[] {
   return out
 }
 
+function isTableLine(line: string): boolean {
+  const trimmed = line.trim()
+  return trimmed.startsWith('|') && trimmed.endsWith('|') && trimmed.length > 2
+}
+
+function splitRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim())
+}
+
+function isSeparatorRow(line: string): boolean {
+  const cells = splitRow(line)
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell))
+}
+
+function isOrderedItem(line: string): boolean {
+  return /^\d+\.\s+/.test(line)
+}
+
 function isSpecialLine(line: string): boolean {
   const trimmed = line.trim()
   return (
@@ -160,7 +185,9 @@ function isSpecialLine(line: string): boolean {
     line.startsWith('### ') ||
     line.startsWith('> ') ||
     trimmed === '>' ||
-    line.startsWith('- ')
+    line.startsWith('- ') ||
+    isOrderedItem(line) ||
+    isTableLine(line)
   )
 }
 
@@ -216,6 +243,28 @@ export function parseBlocks(markdown: string): Block[] {
       continue
     }
 
+    if (isOrderedItem(line)) {
+      const items: Inline[][] = []
+      while (i < lines.length && isOrderedItem(lines[i])) {
+        items.push(parseInlines(lines[i].replace(/^\d+\.\s+/, '').trim()))
+        i += 1
+      }
+      if (items.length) blocks.push({ type: 'ol', items })
+      continue
+    }
+
+    if (isTableLine(line) && i + 1 < lines.length && isSeparatorRow(lines[i + 1])) {
+      const headers = splitRow(line).map((cell) => parseInlines(cell))
+      const rows: Inline[][][] = []
+      i += 2
+      while (i < lines.length && isTableLine(lines[i]) && !isSeparatorRow(lines[i])) {
+        rows.push(splitRow(lines[i]).map((cell) => parseInlines(cell)))
+        i += 1
+      }
+      blocks.push({ type: 'table', headers, rows })
+      continue
+    }
+
     const parts: string[] = []
     while (i < lines.length && lines[i].trim() !== '' && !isSpecialLine(lines[i])) {
       parts.push(lines[i].trim())
@@ -241,7 +290,12 @@ function blockText(blocks: Block[]): string {
   return blocks
     .map((block) => {
       if (block.type === 'hr') return ''
-      if (block.type === 'ul') return block.items.map((item) => inlineText(item)).join(' ')
+      if (block.type === 'ul' || block.type === 'ol') {
+        return block.items.map((item) => inlineText(item)).join(' ')
+      }
+      if (block.type === 'table') {
+        return [...block.headers, ...block.rows.flat()].map((cell) => inlineText(cell)).join(' ')
+      }
       return inlineText(block.children)
     })
     .join(' ')

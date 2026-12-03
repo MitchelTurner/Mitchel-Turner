@@ -43,6 +43,41 @@ function BlockView({ block, index }: { block: Block; index: number }) {
           ))}
         </ul>
       )
+    case 'ol':
+      return (
+        <ol>
+          {block.items.map((item, itemIndex) => (
+            <li key={`${key}-${itemIndex}`}>{renderInlines(item, `${key}-${itemIndex}`)}</li>
+          ))}
+        </ol>
+      )
+    case 'table':
+      return (
+        <div className="essay-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {block.headers.map((cell, cellIndex) => (
+                  <th key={`${key}-h${cellIndex}`} scope="col">
+                    {renderInlines(cell, `${key}-h${cellIndex}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, rowIndex) => (
+                <tr key={`${key}-r${rowIndex}`}>
+                  {block.headers.map((_, cellIndex) => (
+                    <td key={`${key}-r${rowIndex}c${cellIndex}`}>
+                      {renderInlines(row[cellIndex] ?? [], `${key}-r${rowIndex}c${cellIndex}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
     case 'hr':
       return <hr />
   }
