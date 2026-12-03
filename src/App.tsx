@@ -74,22 +74,11 @@ export default function App() {
           <a className="wordmark" href="#top">
             Mitchel&nbsp;Turner
           </a>
-          <div className="mast-side">
-            <a
-              className="mast-link"
-              href="#reading"
-              aria-current={
-                route.name === 'reading' || route.name === 'piece' ? 'page' : undefined
-              }
-            >
-              Reading
-            </a>
-            <p className="mast-meta">
-              Journalism · Research
-              <br />
-              Ketchikan, Alaska
-            </p>
-          </div>
+          <p className="mast-meta">
+            Journalism · Research
+            <br />
+            Ketchikan, Alaska
+          </p>
         </header>
 
         <main ref={mainRef}>
@@ -101,7 +90,19 @@ export default function App() {
         </main>
 
         <footer className="site-footer">
-          <p>© 2026 Mitchel Turner</p>
+          <div className="footer-id">
+            <p>© 2026 Mitchel Turner</p>
+            <nav className="footer-nav" aria-label="Menu">
+              <a
+                href="#reading"
+                aria-current={
+                  route.name === 'reading' || route.name === 'piece' ? 'page' : undefined
+                }
+              >
+                Reading
+              </a>
+            </nav>
+          </div>
           <div className="footer-links">
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener" aria-label="Instagram">
               <InstagramIcon />
