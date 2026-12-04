@@ -392,21 +392,13 @@ body {
   border-top: 1px solid var(--line);
 }
 
-.follow h2,
-.connect h2 {
+.follow h2 {
   margin: 0 0 12px;
   font-family: var(--serif);
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--ink);
-}
-
-.follow h2 {
   font-size: clamp(24px, 3.4vw, 34px);
-}
-
-.connect h2 {
-  font-size: clamp(24px, 3.2vw, 32px);
 }
 
 .note {
@@ -483,72 +475,8 @@ body {
 }
 
 .connect {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(34px, 6vw, 72px);
-  padding: clamp(48px, 7vw, 72px) 0 8px;
+  padding: clamp(36px, 5vw, 56px) 0 8px;
   border-top: 1px solid var(--line);
-}
-
-.sub-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  max-width: 420px;
-}
-
-.sub-form input {
-  flex: 1 1 200px;
-  min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 14px;
-}
-
-.sub-form input::placeholder {
-  color: var(--ink-soft);
-  opacity: 1;
-}
-
-.sub-form input:focus {
-  outline: none;
-  border-color: var(--tide);
-  background: #fff;
-}
-
-.sub-form button {
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--fog);
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.sub-form button:hover {
-  background: var(--tide);
-}
-
-.form-msg {
-  min-height: 1.2em;
-  margin: 10px 0 0;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  letter-spacing: 0.02em;
-  color: var(--tide);
-}
-
-.form-msg.is-error {
-  color: var(--lantern);
 }
 
 .contact {
@@ -1085,10 +1013,6 @@ body {
 
   .portrait {
     width: 200px;
-  }
-
-  .connect {
-    grid-template-columns: 1fr;
   }
 
   .masthead {
