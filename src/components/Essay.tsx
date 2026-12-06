@@ -1,37 +1,20 @@
-import NotFound from './NotFound'
-import Prose from './Prose'
+import { bookForPiece, bookHref, libraryHref } from '../library/books'
 import { formatDate, readingLabel, type Piece } from '../reading/parse'
 import { getPiece, pieces } from '../reading/load'
-
-function topicHref(topic: string): string {
-  return `#reading?topic=${encodeURIComponent(topic)}`
-}
-
-function noteHref(slug: string): string {
-  return `#reading/${encodeURIComponent(slug)}`
-}
+import EssayLink from './EssayLink'
+import NotFound from './NotFound'
+import Prose from './Prose'
 
 function Related({ current }: { current: string }) {
   const more = pieces.filter((piece) => piece.slug !== current).slice(0, 3)
   if (more.length === 0) return null
 
   return (
-    <section className="related" aria-label="More on the shelf">
-      <h2 className="label">More on the shelf</h2>
+    <section className="related" aria-label="More in the library">
+      <h2 className="label">More in the library</h2>
       <div className="note-list">
         {more.map((piece) => (
-          <a key={piece.slug} className="note-row" href={noteHref(piece.slug)}>
-            <p className="when">
-              {[formatDate(piece.date), readingLabel(piece.minutes)].filter(Boolean).join(' · ')}
-            </p>
-            <h3>{piece.title}</h3>
-            {piece.book && (
-              <p className="book-line">
-                <em>{piece.book}</em>
-                {piece.author ? ` · ${piece.author}` : ''}
-              </p>
-            )}
-          </a>
+          <EssayLink key={piece.slug} piece={piece} showBook />
         ))}
       </div>
     </section>
@@ -39,13 +22,15 @@ function Related({ current }: { current: string }) {
 }
 
 function LibraryCard({ piece }: { piece: Piece }) {
-  if (!piece.book && !piece.author) return null
+  const book = bookForPiece(piece)
+  if (!book) return null
   return (
-    <aside className="library-card">
+    <a className="library-card" href={bookHref(book.slug)}>
       <p className="when">On the book</p>
-      {piece.book && <p className="book-title">{piece.book}</p>}
-      {piece.author && <p className="book-author">{piece.author}</p>}
-    </aside>
+      <p className="book-title">{book.title}</p>
+      {book.author ? <p className="book-author">{book.author}</p> : null}
+      <p className="library-card-more">In the library</p>
+    </a>
   )
 }
 
@@ -53,12 +38,13 @@ export default function Essay({ slug }: { slug: string }) {
   const piece = getPiece(slug)
   if (!piece) return <NotFound />
 
+  const book = bookForPiece(piece)
   const meta = [formatDate(piece.date), readingLabel(piece.minutes)].filter(Boolean).join(' · ')
 
   return (
     <article className="essay">
-      <a className="back-link" href="#reading">
-        All notes
+      <a className="back-link" href={book ? bookHref(book.slug) : libraryHref(null)}>
+        {book ? book.title : 'Library'}
       </a>
       <p className="kicker">
         {piece.topics.length > 0 ? (
@@ -66,7 +52,7 @@ export default function Essay({ slug }: { slug: string }) {
             {piece.topics.map((topic, index) => (
               <span key={topic}>
                 {index > 0 ? ' · ' : ''}
-                <a href={topicHref(topic)}>{topic}</a>
+                <a href={libraryHref(topic)}>{topic}</a>
               </span>
             ))}
           </span>

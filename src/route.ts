@@ -14,7 +14,8 @@ const HOME_ANCHORS = new Set([
 
 export type Route =
   | { name: 'home' }
-  | { name: 'reading'; topic: string | null }
+  | { name: 'library'; topic: string | null }
+  | { name: 'book'; slug: string }
   | { name: 'piece'; slug: string }
   | { name: 'not-found' }
 
@@ -39,12 +40,18 @@ export function parseHash(hash: string): Route {
     return { name: 'home' }
   }
 
-  if (parts[0] !== 'reading') return { name: 'not-found' }
-  if (parts.length === 1) return { name: 'reading', topic }
-  if (parts.length === 2 && parts[1] !== 'template' && !parts[1].startsWith('_')) {
-    return { name: 'piece', slug: parts[1] }
+  const section = parts[0]
+  if (section !== 'library' && section !== 'reading') return { name: 'not-found' }
+
+  // #reading still opens the library. Essays keep their #reading/<slug> addresses.
+  if (parts.length === 1) return { name: 'library', topic }
+
+  const slug = parts[1]
+  if (parts.length !== 2 || !slug || slug === 'template' || slug.startsWith('_')) {
+    return { name: 'not-found' }
   }
-  return { name: 'not-found' }
+  if (section === 'reading') return { name: 'piece', slug }
+  return { name: 'book', slug }
 }
 
 /** Changes when the page changes. Topic filters stay on the same page. */
@@ -52,8 +59,10 @@ export function routePath(route: Route): string {
   switch (route.name) {
     case 'piece':
       return `piece:${route.slug}`
-    case 'reading':
-      return 'reading'
+    case 'book':
+      return `book:${route.slug}`
+    case 'library':
+      return 'library'
     default:
       return route.name
   }

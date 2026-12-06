@@ -16,7 +16,7 @@ Personal journalism site for [Mitchel Turner](https://mitchelturner.com/) — lo
 - **Latest Coverage** — Filterable story cards (politics, community, investigation, maritime)
 - **Public Meetings Board** — Expandable agendas for borough, school board, city council, and planning commission
 - **Investigation Files** — Folder-style dossier browser with document listings
-- **Reading** — Notes on books, and the ideas they leave behind
+- **Library** — A gallery of books. Each book opens onto the essays written from it
 - **Ambient rain** — Canvas atmosphere in the background
 
 ## Tech stack
@@ -48,13 +48,15 @@ npm run dev
 
 Seasonal status and the meetings being followed live in `src/data/site.ts`.
 
-Reading notes — mostly books, and the ideas they leave behind — are one markdown file each:
+The library is a gallery of books. The shelf order and the cover details live in `src/library/catalog.ts`. Add a book there when it should show up, even before there’s an essay.
+
+Essays are one markdown file each:
 
 ```
 src/reading/your-note.md
 ```
 
-Copy `src/reading/template.md`, rename the copy, and delete the `draft: true` line when the note should go on the site. `template.md` itself never publishes.
+Copy `src/reading/template.md`, rename the copy, and delete the `draft: true` line when the essay should go on the site. `template.md` itself never publishes. Set `book` to the catalog title (or the slug) so the essay is filed under that book.
 
 ```yaml
 ---
@@ -68,7 +70,7 @@ draft: true
 ---
 ```
 
-`book` and `author` are optional. Leave them out when a note isn’t about one book. `topics` is a comma-separated list, and the newest note leads the shelf.
+`book` and `author` are optional. Leave them out when an essay isn’t about one book — it will be linked from the library as a note, not a cover. `topics` is a comma-separated list. On a book page, the newest essay leads.
 
 In the body, a blank line starts a new paragraph. `##` is a heading, `>` is a pull quote, `-` is a list, and `*italic*` / `**bold**` work inside a paragraph.
 
@@ -79,9 +81,10 @@ Portrait and static assets go in `public/` (e.g. `mitchel-turner.jpg`).
 ```
 src/
   App.tsx                 # Page shell and routes
-  components/             # Home, reading shelf, essay, connect
+  components/             # Home, library, book, essay, connect
   data/site.ts            # Status and the meetings being followed
-  reading/                # One markdown file per note
+  library/catalog.ts      # Books on the shelf, in order
+  reading/                # One markdown file per essay
 public/                   # Static assets copied into the build
 scripts/pack-siteground.sh
 .github/workflows/        # CI + SiteGround deploy

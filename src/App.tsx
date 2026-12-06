@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
+import BookPage from './components/Book'
 import Connect from './components/Connect'
 import Essay from './components/Essay'
 import Home from './components/Home'
 import { FacebookIcon, InstagramIcon } from './components/Icons'
+import Library from './components/Library'
 import NotFound from './components/NotFound'
-import Shelf from './components/Shelf'
 import { FACEBOOK_URL, INSTAGRAM_URL } from './data/site'
 import { trackPageView } from './analytics'
+import { getBook } from './library/books'
 import { getPiece } from './reading/load'
 import { routePath, useRoute, type Route } from './route'
 
@@ -34,8 +36,11 @@ export default function App() {
   useEffect(() => {
     const base = 'Mitchel Turner'
     let title = HOME_TITLE
-    if (route.name === 'reading') {
-      title = route.topic ? `${route.topic} — Reading — ${base}` : `Reading — ${base}`
+    if (route.name === 'library') {
+      title = route.topic ? `${route.topic} — Library — ${base}` : `Library — ${base}`
+    } else if (route.name === 'book') {
+      const book = getBook(route.slug)
+      title = book ? `${book.title} — Library — ${base}` : `Not found — ${base}`
     } else if (route.name === 'piece') {
       const piece = getPiece(route.slug)
       title = piece ? `${piece.title} — ${base}` : `Not found — ${base}`
@@ -81,7 +86,8 @@ export default function App() {
 
         <main ref={mainRef}>
           {route.name === 'home' && <Home />}
-          {route.name === 'reading' && <Shelf topic={route.topic} />}
+          {route.name === 'library' && <Library topic={route.topic} />}
+          {route.name === 'book' && <BookPage slug={route.slug} />}
           {route.name === 'piece' && <Essay slug={route.slug} />}
           {route.name === 'not-found' && <NotFound />}
           <Connect />
@@ -92,12 +98,14 @@ export default function App() {
             <p>© 2026 Mitchel Turner</p>
             <nav className="footer-nav" aria-label="Menu">
               <a
-                href="#reading"
+                href="#library"
                 aria-current={
-                  route.name === 'reading' || route.name === 'piece' ? 'page' : undefined
+                  route.name === 'library' || route.name === 'book' || route.name === 'piece'
+                    ? 'page'
+                    : undefined
                 }
               >
-                Reading
+                Library
               </a>
             </nav>
           </div>

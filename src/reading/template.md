@@ -10,7 +10,7 @@ draft: true
 
 Delete `draft: true` in the lines above when this note is ready to go on the site. Copy this file, rename the copy to a short slug like `the-living-mountain.md`, and replace everything below.
 
-Name the book in `book` and `author` when the note is about one. Leave those two lines out if it isn’t.
+Name the book in `book` and `author` when the note is about one. Use the same title as in `src/library/catalog.ts`, so the essay opens from that book in the library. Leave those two lines out if it isn’t.
 
 ## The idea
 
