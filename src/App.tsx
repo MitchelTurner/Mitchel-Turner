@@ -75,7 +75,7 @@ export default function App() {
       <div className="wrap">
         <header className="masthead">
           <a className="wordmark" href="#top">
-            Mitchel&nbsp;Turner
+            <img src="./logo.svg" alt="Mitchel Turner" width={316} height={66} />
           </a>
           <p className="mast-meta">
             Journalism · Research
