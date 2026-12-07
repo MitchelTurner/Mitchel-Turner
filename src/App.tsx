@@ -77,25 +77,11 @@ export default function App() {
           <a className="wordmark" href="#top">
             Mitchel&nbsp;Turner
           </a>
-          <div className="mast-side">
-            <nav className="mast-nav" aria-label="Menu">
-              <a
-                href="#library"
-                aria-current={
-                  route.name === 'library' || route.name === 'book' || route.name === 'piece'
-                    ? 'page'
-                    : undefined
-                }
-              >
-                Library
-              </a>
-            </nav>
-            <p className="mast-meta">
-              Journalism · Research
-              <br />
-              Ketchikan, Alaska
-            </p>
-          </div>
+          <p className="mast-meta">
+            Journalism · Research
+            <br />
+            Ketchikan, Alaska
+          </p>
         </header>
 
         <main ref={mainRef}>

@@ -1,4 +1,3 @@
-import BookGallery from './BookGallery'
 import Conference from './Conference'
 import { FacebookIcon, InstagramIcon } from './Icons'
 import { FACEBOOK_URL, INSTAGRAM_URL, status } from '../data/site'
@@ -25,14 +24,6 @@ export default function Home() {
           <span className="back">{status.back}</span>
         </p>
       </div>
-
-      <section className="block home-library">
-        <h2 className="label">
-          <a href="#library">Library</a>
-        </h2>
-        <p className="home-library-dek">Books I’ve read. Open a cover for the essay.</p>
-        <BookGallery />
-      </section>
 
       <Conference />
 
