@@ -1,9 +1,25 @@
-import { booksForTopic, libraryHref, noteHref, notesForTopic } from '../library/books'
+import {
+  booksByShelf,
+  booksForTopic,
+  libraryHref,
+  noteHref,
+  notesForTopic,
+  shelfId,
+} from '../library/books'
 import BookGallery from './BookGallery'
 
 export default function Library({ topic }: { topic: string | null }) {
   const books = booksForTopic(topic)
   const notes = notesForTopic(topic)
+  const groups = booksByShelf(books)
+
+  const jumpTo = (id: string) => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById(id)?.scrollIntoView({
+      behavior: reduce ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
 
   return (
     <section className="library">
@@ -24,8 +40,23 @@ export default function Library({ topic }: { topic: string | null }) {
         </p>
       ) : null}
 
-      {books.length > 0 ? (
-        <BookGallery topic={topic} />
+      {groups.length > 1 ? (
+        <nav className="shelf-nav" aria-label="Shelves">
+          {groups.map((group) => (
+            <button key={group.shelf} type="button" onClick={() => jumpTo(shelfId(group.shelf))}>
+              {group.shelf}
+            </button>
+          ))}
+        </nav>
+      ) : null}
+
+      {groups.length > 0 ? (
+        groups.map((group) => (
+          <div key={group.shelf} className="library-section" id={shelfId(group.shelf)}>
+            <h2>{group.shelf}</h2>
+            <BookGallery books={group.books} />
+          </div>
+        ))
       ) : notes.length === 0 ? (
         <p className="shelf-empty">
           {topic ? (

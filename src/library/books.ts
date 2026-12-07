@@ -1,25 +1,16 @@
 import { pieceHasTopic, type Piece } from '../reading/parse'
 import { pieces } from '../reading/load'
-import { catalog, type CatalogBook } from './catalog'
+import { catalog, shelves, slugify, type CatalogBook } from './catalog'
 
 export type LibraryBook = {
   slug: string
   title: string
   author: string
+  section?: string
   year?: number
   note?: string
   tone?: CatalogBook['tone']
   essays: Piece[]
-}
-
-function slugify(value: string): string {
-  return value
-    .trim()
-    .toLocaleLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
 }
 
 function titlesMatch(a: string, b: string): boolean {
@@ -47,6 +38,7 @@ function libraryBooks(): LibraryBook[] {
       slug: book.slug,
       title: book.title,
       author: book.author,
+      section: book.section,
       year: book.year,
       note: book.note,
       tone: book.tone,
@@ -106,6 +98,24 @@ export function bookForPiece(piece: Piece): LibraryBook | undefined {
   const slug = known?.slug ?? slugify(named)
   if (!slug) return undefined
   return getBook(slug)
+}
+
+export function booksByShelf(books: LibraryBook[]): { shelf: string; books: LibraryBook[] }[] {
+  const listed = new Set<string>(shelves)
+  const groups: { shelf: string; books: LibraryBook[] }[] = shelves
+    .map((shelf) => ({
+      shelf,
+      books: books.filter((book) => book.section === shelf),
+    }))
+    .filter((group) => group.books.length > 0)
+
+  const rest = books.filter((book) => !book.section || !listed.has(book.section))
+  if (rest.length > 0) groups.push({ shelf: 'Other', books: rest })
+  return groups
+}
+
+export function shelfId(shelf: string): string {
+  return `shelf-${slugify(shelf)}`
 }
 
 export function booksForTopic(topic: string | null): LibraryBook[] {

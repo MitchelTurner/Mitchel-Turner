@@ -21,10 +21,11 @@ export default function BookPage({ slug }: { slug: string }) {
           decorative
         />
         <div className="book-copy">
-          <p className="kicker">{book.author || 'Book'}</p>
+          <p className="kicker">{book.section || book.author || 'Book'}</p>
           <h1>
             <em>{book.title}</em>
           </h1>
+          {book.section && book.author ? <p className="book-by">{book.author}</p> : null}
           {book.year ? <p className="book-year">{book.year}</p> : null}
           {book.note ? <p className="library-dek">{book.note}</p> : null}
         </div>

@@ -1,6 +1,6 @@
 function titleClass(title: string): string {
-  if (title.length > 42) return 'cover-title is-long'
-  if (title.length > 28) return 'cover-title is-medium'
+  if (title.length > 52) return 'cover-title is-long'
+  if (title.length > 32) return 'cover-title is-medium'
   return 'cover-title'
 }
 

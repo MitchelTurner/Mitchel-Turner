@@ -48,7 +48,7 @@ npm run dev
 
 Seasonal status and the meetings being followed live in `src/data/site.ts`.
 
-The library is a gallery of books. The shelf order and the cover details live in `src/library/catalog.ts`. Add a book there when it should show up, even before there’s an essay.
+The library is a gallery of books, grouped into shelves. The list lives in `src/library/catalog.ts`. Add a book there, with a `section` that matches one of the shelf names. Order inside a shelf is the order in that file. A book can sit on the shelf before there’s an essay.
 
 Essays are one markdown file each:
 

@@ -1,8 +1,7 @@
-import { bookHref, booksForTopic, coverTone, essayCountLabel } from '../library/books'
+import { bookHref, coverTone, essayCountLabel, type LibraryBook } from '../library/books'
 import BookCover from './BookCover'
 
-export default function BookGallery({ topic = null }: { topic?: string | null }) {
-  const books = booksForTopic(topic)
+export default function BookGallery({ books }: { books: LibraryBook[] }) {
   if (books.length === 0) return null
 
   return (
@@ -17,11 +16,9 @@ export default function BookGallery({ topic = null }: { topic?: string | null })
               tone={coverTone(book.slug, book.tone)}
             />
             <span className="book-ledge" aria-hidden="true" />
-            <span
-              className={book.essays.length > 0 ? 'book-card-essays' : 'book-card-essays is-quiet'}
-            >
-              {essayCountLabel(book.essays.length)}
-            </span>
+            {book.essays.length > 0 ? (
+              <span className="book-card-essays">{essayCountLabel(book.essays.length)}</span>
+            ) : null}
           </a>
         </li>
       ))}
