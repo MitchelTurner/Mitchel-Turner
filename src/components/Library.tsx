@@ -1,13 +1,5 @@
-import {
-  bookHref,
-  booksForTopic,
-  coverTone,
-  essayCountLabel,
-  libraryHref,
-  noteHref,
-  notesForTopic,
-} from '../library/books'
-import BookCover from './BookCover'
+import { booksForTopic, libraryHref, noteHref, notesForTopic } from '../library/books'
+import BookGallery from './BookGallery'
 
 export default function Library({ topic }: { topic: string | null }) {
   const books = booksForTopic(topic)
@@ -33,28 +25,7 @@ export default function Library({ topic }: { topic: string | null }) {
       ) : null}
 
       {books.length > 0 ? (
-        <ul className="library-grid">
-          {books.map((book) => (
-            <li key={book.slug}>
-              <a className="book-card" href={bookHref(book.slug)}>
-                <BookCover
-                  title={book.title}
-                  author={book.author}
-                  year={book.year}
-                  tone={coverTone(book.slug, book.tone)}
-                />
-                <span className="book-ledge" aria-hidden="true" />
-                <span
-                  className={
-                    book.essays.length > 0 ? 'book-card-essays' : 'book-card-essays is-quiet'
-                  }
-                >
-                  {essayCountLabel(book.essays.length)}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <BookGallery topic={topic} />
       ) : notes.length === 0 ? (
         <p className="shelf-empty">
           {topic ? (
